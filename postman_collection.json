@@ -1,0 +1,1837 @@
+{
+    "info": {
+        "name": "Ecommerce Team Project API",
+        "description": "Complete API documentation for the Laravel ecommerce project. Set APP_URL and role tokens before sending requests.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [{
+            "key": "APP_URL",
+            "value": "http://127.0.0.1:8000",
+            "type": "string"
+        },
+        {
+            "key": "customerToken",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "adminToken",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "superAdminToken",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "managerToken",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "supportToken",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "cartToken",
+            "value": "guest-cart-token",
+            "type": "string"
+        },
+        {
+            "key": "productId",
+            "value": "1",
+            "type": "string"
+        },
+        {
+            "key": "categoryId",
+            "value": "1",
+            "type": "string"
+        },
+        {
+            "key": "addressId",
+            "value": "1",
+            "type": "string"
+        },
+        {
+            "key": "cartItemId",
+            "value": "1",
+            "type": "string"
+        },
+        {
+            "key": "orderId",
+            "value": "1",
+            "type": "string"
+        },
+        {
+            "key": "reviewId",
+            "value": "1",
+            "type": "string"
+        },
+        {
+            "key": "couponId",
+            "value": "1",
+            "type": "string"
+        },
+        {
+            "key": "imageId",
+            "value": "1",
+            "type": "string"
+        },
+        {
+            "key": "notificationId",
+            "value": "1",
+            "type": "string"
+        },
+        {
+            "key": "userId",
+            "value": "1",
+            "type": "string"
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [{
+            "key": "token",
+            "value": "{{customerToken}}",
+            "type": "string"
+        }]
+    },
+    "item": [{
+            "name": "Customer Authentication",
+            "auth": {
+                "type": "noauth"
+            },
+            "item": [{
+                    "name": "Register Customer",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Ahmed Customer\",\n  \"email\": \"customer@example.com\",\n  \"password\": \"Password123!\",\n  \"password_confirmation\": \"Password123!\",\n  \"address\": \"Cairo, Egypt\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/auth/register",
+                        "description": "Register a new customer and receive an authentication token."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Login Customer",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"customer@example.com\",\n  \"password\": \"Password123!\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/auth/login"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Customer Account",
+            "item": [{
+                    "name": "Get Customer Profile",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/profile"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Customer Profile",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Updated Name\",\n  \"address\": \"Alexandria, Egypt\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/profile"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Logout Customer",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/logout"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Public Products and Categories",
+            "auth": {
+                "type": "noauth"
+            },
+            "item": [{
+                    "name": "List Products",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": {
+                            "raw": "{{APP_URL}}/api/products?search=&category_id=&brand=&min_price=&max_price=&sort=created_at&direction=desc&per_page=15",
+                            "host": ["{{APP_URL}}"],
+                            "path": ["api", "products"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Product",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/products/{{productId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Categories",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/categories"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Category",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/categories/{{categoryId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Product Images",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/products/{{productId}}/images"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Public Inventory",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/products/{{productId}}/inventory"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Approved Reviews",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/products/{{productId}}/reviews"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Addresses",
+            "item": [{
+                    "name": "List Addresses",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/addresses"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Address",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"label\": \"Home\",\n  \"recipient_name\": \"Ahmed Ali\",\n  \"phone\": \"01000000000\",\n  \"country\": \"Egypt\",\n  \"state\": \"Cairo\",\n  \"city\": \"Cairo\",\n  \"street_address\": \"Main Street\",\n  \"apartment\": \"12\",\n  \"postal_code\": \"11511\",\n  \"is_shipping\": true,\n  \"is_billing\": true,\n  \"is_default_shipping\": true,\n  \"is_default_billing\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/addresses"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Address",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/addresses/{{addressId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Address",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"recipient_name\": \"Ahmed Mohamed\",\n  \"phone\": \"01111111111\",\n  \"city\": \"Giza\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/addresses/{{addressId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Set Address as Default",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/addresses/{{addressId}}/default"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Address",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/addresses/{{addressId}}"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Cart",
+            "item": [{
+                    "name": "Get Cart",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }, {
+                            "key": "X-Cart-Token",
+                            "value": "{{cartToken}}"
+                        }],
+                        "url": "{{APP_URL}}/api/cart"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Add Cart Item",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }, {
+                            "key": "X-Cart-Token",
+                            "value": "{{cartToken}}"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"product_id\": {{productId}},\n  \"quantity\": 1\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/cart/items"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Cart Item",
+                    "request": {
+                        "method": "PUT",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }, {
+                            "key": "X-Cart-Token",
+                            "value": "{{cartToken}}"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"quantity\": 2\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/cart/items/{{cartItemId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Remove Cart Item",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }, {
+                            "key": "X-Cart-Token",
+                            "value": "{{cartToken}}"
+                        }],
+                        "url": "{{APP_URL}}/api/cart/items/{{cartItemId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Clear Cart",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }, {
+                            "key": "X-Cart-Token",
+                            "value": "{{cartToken}}"
+                        }],
+                        "url": "{{APP_URL}}/api/cart"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Cart Subtotal",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }, {
+                            "key": "X-Cart-Token",
+                            "value": "{{cartToken}}"
+                        }],
+                        "url": "{{APP_URL}}/api/cart/subtotal"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Merge Guest Cart",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }, {
+                            "key": "X-Cart-Token",
+                            "value": "{{cartToken}}"
+                        }],
+                        "url": "{{APP_URL}}/api/cart/merge"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Wishlist",
+            "item": [{
+                    "name": "List Wishlist",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/wishlist"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Add Wishlist Item",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"product_id\": {{productId}}\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/wishlist/items"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Remove Wishlist Item",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/wishlist/items/{{productId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Move Wishlist Item to Cart",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }, {
+                            "key": "X-Cart-Token",
+                            "value": "{{cartToken}}"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"quantity\": 1\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/wishlist/items/{{productId}}/move-to-cart"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Checkout and Orders",
+            "item": [{
+                    "name": "Preview Checkout",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"address_id\": {{addressId}},\n  \"coupon_code\": \"WELCOME10\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/checkout/preview"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Place Order",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"address_id\": {{addressId}},\n  \"payment_method\": \"cash_on_delivery\",\n  \"coupon_code\": \"WELCOME10\",\n  \"customer_note\": \"Please call before delivery\",\n  \"idempotency_key\": \"order-{{$timestamp}}\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/checkout"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Customer Orders",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/orders"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Order",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/orders/{{orderId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Order Tracking",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/orders/{{orderId}}/tracking"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Cancel Order",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"reason\": \"Changed my mind\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/orders/{{orderId}}/cancel"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Customer Reviews",
+            "item": [{
+                    "name": "Create Product Review",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"rating\": 5,\n  \"title\": \"Excellent product\",\n  \"comment\": \"The quality is excellent.\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/products/{{productId}}/reviews"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Review",
+                    "request": {
+                        "method": "PUT",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"rating\": 4,\n  \"title\": \"Good product\",\n  \"comment\": \"Updated review comment.\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/reviews/{{reviewId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Review",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/reviews/{{reviewId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "My Reviews",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/reviews/mine"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Mark Review Helpful",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/reviews/{{reviewId}}/helpful"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Notifications",
+            "item": [{
+                    "name": "List Notifications",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/notifications"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Mark All Notifications Read",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/notifications/read-all"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Mark Notification Read",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/notifications/{{notificationId}}/read"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Notification",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/notifications/{{notificationId}}"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Admin Authentication",
+            "auth": {
+                "type": "noauth"
+            },
+            "item": [{
+                    "name": "Register Admin",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Admin User\",\n  \"email\": \"admin@example.com\",\n  \"password\": \"Password123!\",\n  \"password_confirmation\": \"Password123!\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/admin/register"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Login Admin",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Password123!\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/admin/login"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Admin Management",
+            "auth": {
+                "type": "bearer",
+                "bearer": [{
+                    "key": "token",
+                    "value": "{{adminToken}}",
+                    "type": "string"
+                }]
+            },
+            "item": [{
+                    "name": "Logout Admin",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/admin/logout"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Product",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Sample Product\",\n  \"description\": \"Product description\",\n  \"price\": 100,\n  \"stock_quantity\": 20,\n  \"category_id\": {{categoryId}},\n  \"sku\": \"SKU-001\",\n  \"brand\": \"Sample Brand\",\n  \"is_active\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/products"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Product",
+                    "request": {
+                        "method": "PUT",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Updated Product\",\n  \"price\": 120,\n  \"stock_quantity\": 25,\n  \"is_active\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/products/{{productId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Product",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/products/{{productId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Category",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Electronics\",\n  \"description\": \"Electronic products\",\n  \"is_active\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/categories"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Category",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Updated Category\",\n  \"is_active\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/categories/{{categoryId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Category",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/categories/{{categoryId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Upload Product Image",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [{
+                                "key": "image",
+                                "type": "file",
+                                "src": []
+                            }, {
+                                "key": "is_primary",
+                                "value": "true",
+                                "type": "text"
+                            }]
+                        },
+                        "url": "{{APP_URL}}/api/products/{{productId}}/images"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Set Primary Image",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/products/{{productId}}/images/{{imageId}}/primary"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Product Image",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/products/{{productId}}/images/{{imageId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Add Inventory",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"quantity\": 10,\n  \"reason\": \"Stock received\",\n  \"note\": \"Supplier shipment\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/products/{{productId}}/inventory/add"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Remove Inventory",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"quantity\": 2,\n  \"reason\": \"Damaged item\",\n  \"note\": \"Removed damaged stock\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/products/{{productId}}/inventory/remove"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Set Inventory",
+                    "request": {
+                        "method": "PUT",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"stock_quantity\": 100,\n  \"reason\": \"Physical count\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/products/{{productId}}/inventory"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Bulk Update Inventory",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"items\": [\n    { \"product_id\": {{productId}}, \"quantity\": 10, \"reason\": \"Bulk restock\" }\n  ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/inventory/bulk-update"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Inventory Movements",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/inventory/movements"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Low Stock Products",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/inventory/low-stock"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Out of Stock Products",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/inventory/out-of-stock"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Inventory Summary",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/inventory/summary"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Admin Orders",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/admin/orders"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Order Status",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"status\": \"shipped\",\n  \"note\": \"Order handed to courier\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/admin/orders/{{orderId}}/status"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Coupons",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/admin/coupons"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Coupon",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"code\": \"WELCOME10\",\n  \"type\": \"percentage\",\n  \"value\": 10,\n  \"min_order_amount\": 100,\n  \"max_discount\": 50,\n  \"usage_limit\": 100,\n  \"starts_at\": \"2026-12-11\",\n  \"expires_at\": \"2027-12-11\",\n  \"is_active\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/admin/coupons"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Coupon",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/admin/coupons/{{couponId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Coupon",
+                    "request": {
+                        "method": "PUT",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"code\": \"WELCOME15\",\n  \"type\": \"percentage\",\n  \"value\": 15,\n  \"is_active\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/admin/coupons/{{couponId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Coupon",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/admin/coupons/{{couponId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List All Reviews",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/admin/reviews"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Pending Reviews Count",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/admin/reviews/pending/count"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Moderate Review",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"status\": \"approved\",\n  \"moderation_note\": \"Review meets policy\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/admin/reviews/{{reviewId}}/moderate"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Admin Review",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/admin/reviews/{{reviewId}}"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Settings",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "url": "{{APP_URL}}/api/settings"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Settings",
+                    "request": {
+                        "method": "PUT",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"store_name\": \"Arichia Store\",\n  \"currency\": \"EGP\",\n  \"tax_rate\": 14\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/settings"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Super Admin",
+            "auth": {
+                "type": "bearer",
+                "bearer": [{
+                    "key": "token",
+                    "value": "{{superAdminToken}}",
+                    "type": "string"
+                }]
+            },
+            "item": [{
+                    "name": "Register Super Admin",
+                    "auth": {
+                        "type": "noauth"
+                    },
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Super Admin\",\n  \"email\": \"superadmin@example.com\",\n  \"password\": \"Password123!\",\n  \"password_confirmation\": \"Password123!\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/super-admin/register"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Login Super Admin",
+                    "auth": {
+                        "type": "noauth"
+                    },
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"superadmin@example.com\",\n  \"password\": \"Password123!\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/super-admin/login"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Dashboard",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/super-admin/dashboard"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Users",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/super-admin/users"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Admins",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/super-admin/admins"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Products",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/super-admin/products"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Categories",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/super-admin/categories"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Inventory",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/super-admin/inventory"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Orders",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/super-admin/orders"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Reviews",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/super-admin/reviews"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Coupons",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/super-admin/coupons"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Settings",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/super-admin/settings"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Settings",
+                    "request": {
+                        "method": "PUT",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"store_name\": \"Arichia Store\",\n  \"currency\": \"EGP\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/super-admin/settings"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Profile",
+                    "request": {
+                        "method": "PUT",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Updated Super Admin\",\n  \"email\": \"superadmin@example.com\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/super-admin/profile"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{APP_URL}}/api/super-admin/logout"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Manager",
+            "auth": {
+                "type": "bearer",
+                "bearer": [{
+                    "key": "token",
+                    "value": "{{managerToken}}",
+                    "type": "string"
+                }]
+            },
+            "item": [{
+                    "name": "Login Manager",
+                    "auth": {
+                        "type": "noauth"
+                    },
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"manager@example.com\",\n  \"password\": \"Password123!\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/manager/login"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Dashboard",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/manager/dashboard"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Users",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/manager/users"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Products",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/manager/products"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Categories",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/manager/categories"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Inventory",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/manager/inventory"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Orders",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/manager/orders"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Coupons",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/manager/coupons"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Reviews",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/manager/reviews"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Settings",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/manager/settings"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Profile",
+                    "request": {
+                        "method": "PUT",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Updated Manager\",\n  \"email\": \"manager@example.com\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/manager/profile"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{APP_URL}}/api/manager/logout"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Support",
+            "auth": {
+                "type": "bearer",
+                "bearer": [{
+                    "key": "token",
+                    "value": "{{supportToken}}",
+                    "type": "string"
+                }]
+            },
+            "item": [{
+                    "name": "Login Support",
+                    "auth": {
+                        "type": "noauth"
+                    },
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"support@example.com\",\n  \"password\": \"Password123!\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/support/login"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Dashboard",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/support/dashboard"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Products",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/support/products"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Categories",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/support/categories"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Inventory",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/support/inventory"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Orders",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/support/orders"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Users",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/support/users"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List Reviews",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{APP_URL}}/api/support/reviews"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Profile",
+                    "request": {
+                        "method": "PUT",
+                        "header": [{
+                            "key": "Accept",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Updated Support\",\n  \"email\": \"support@example.com\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": "{{APP_URL}}/api/support/profile"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{APP_URL}}/api/support/logout"
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ]
+}
